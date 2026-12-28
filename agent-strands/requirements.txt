@@ -1,12 +1,11 @@
 ag-ui-strands
 strands-agents
-# litellm 1.106.0 fails every model call in this harness: it reaches for `mcp` and reports
-# whatever it finds as an OpenAIException, so the error arrives as a connection fault rather
-# than the missing import it is. Seen two ways — `cannot import name 'CacheableResult' from
-# 'mcp.types'` where an older mcp is pinned by another dependency, and `No module named 'mcp'`
-# where there is none at all. 1.105.1 does not reach for it. Lift this when litellm stops
-# requiring mcp, or declares it.
-litellm<1.106.0
+# litellm is held to the 1.108.34 security release: the floor carries the security fixes, and the
+# ceiling keeps the harness off untested releases. litellm 1.106.0 failed every model call here
+# because it imports `mcp` without declaring it, and reports the failure as an OpenAIException.
+# strands-agents requires mcp, so a fresh install resolves it (checked with 1.108.34 and the mcp
+# it pulls in). Re-check model calls before raising the ceiling.
+litellm>=1.108.34,<1.108.35
 fastapi
 python-multipart
 uvicorn[standard]
