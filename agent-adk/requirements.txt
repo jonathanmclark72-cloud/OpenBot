@@ -6,7 +6,7 @@ google-adk
 # 'mcp.types'` where an older mcp is pinned by another dependency, and `No module named 'mcp'`
 # where there is none at all. 1.105.1 does not reach for it. Lift this when litellm stops
 # requiring mcp, or declares it.
-litellm<1.106.0
+litellm>=1.108.34,<1.109.0
 fastapi
 python-multipart
 uvicorn[standard]
